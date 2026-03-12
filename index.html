@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Life & Professional Wellness eBooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #0d2137;
+    --teal: #1a7f7f;
+    --teal-light: #2aa8a8;
+    --mint: #e6f7f5;
+    --sage: #4caf87;
+    --gold: #f4b942;
+    --coral: #f06b4f;
+    --white: #ffffff;
+    --offwhite: #f8fbfa;
+    --text: #1c2e3a;
+    --muted: #6b8899;
+    --card-shadow: 0 8px 40px rgba(26,127,127,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,33,55,0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    max-width: 220px;
+  }
+  .nav-brand span { color: var(--teal-light); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--teal-light);
+    transform: scaleX(0); transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d2137 0%, #0e3a4a 45%, #1a7f7f 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232aa8a8' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,168,168,0.25), transparent 70%);
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb-1 { width: 400px; height: 400px; top: -100px; right: -80px; animation-delay: 0s; }
+  .orb-2 { width: 250px; height: 250px; bottom: -60px; left: 10%; animation-delay: -3s; }
+  .orb-3 { width: 180px; height: 180px; top: 30%; right: 25%; animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-25px) scale(1.04); }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 720px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(42,168,168,0.2);
+    border: 1px solid rgba(42,168,168,0.4);
+    color: var(--teal-light);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+  .hero h1 em { color: var(--teal-light); font-style: normal; }
+
+  .hero p {
+    color: rgba(255,255,255,0.72);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--sage));
+    color: white;
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 24px rgba(26,127,127,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,127,127,0.55); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.6); }
+
+  .hero-stats {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1.2rem;
+    animation: fadeLeft 0.8s 0.5s ease both;
+    z-index: 2;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 18px 24px; text-align: center;
+    min-width: 140px;
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--teal-light);
+  }
+  .stat-card .lbl { color: rgba(255,255,255,0.6); font-size: 0.78rem; margin-top: 2px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--deep);
+    line-height: 1.2;
+  }
+  .section-header p {
+    color: var(--muted); font-size: 1rem; line-height: 1.7;
+    max-width: 540px; margin: 0.75rem auto 0;
+  }
+
+  /* ── EBOOKS GRID ── */
+  #ebooks { background: white; }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .book-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(26,127,127,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .book-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.3s; }
+  .book-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(26,127,127,0.2); }
+
+  .book-img {
+    width: 100%; height: 180px; object-fit: cover;
+    display: block;
+  }
+
+  /* SVG placeholder covers */
+  .book-cover {
+    width: 100%; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .book-body { padding: 1.4rem 1.4rem 1.6rem; }
+
+  .book-badge {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+  .badge-wellness { background: #e6f7f5; color: var(--teal); }
+  .badge-productivity { background: #fff8e6; color: #c88a00; }
+  .badge-healthcare { background: #eef0ff; color: #5566e0; }
+  .badge-free { background: #fff0ed; color: var(--coral); }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--deep); line-height: 1.35;
+    margin-bottom: 0.55rem;
+  }
+
+  .book-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.6; margin-bottom: 1.1rem; }
+
+  .book-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  .book-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--deep);
+  }
+  .book-price.free { color: var(--coral); }
+
+  .btn-buy {
+    background: linear-gradient(135deg, var(--teal), var(--sage));
+    color: white; border: none; cursor: pointer;
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 14px rgba(26,127,127,0.3);
+    display: inline-block;
+  }
+  .btn-buy:hover { transform: scale(1.07); box-shadow: 0 6px 22px rgba(26,127,127,0.45); }
+
+  .btn-free {
+    background: linear-gradient(135deg, var(--coral), #f4a76f);
+    box-shadow: 0 4px 14px rgba(240,107,79,0.3);
+  }
+  .btn-free:hover { box-shadow: 0 6px 22px rgba(240,107,79,0.45); }
+
+  /* Cover gradient themes */
+  .cover-productivity { background: linear-gradient(135deg, #0d2137, #1a5276); }
+  .cover-affirmation { background: linear-gradient(135deg, #1a7f7f, #4caf87); }
+  .cover-morning { background: linear-gradient(135deg, #f4b942, #f06b4f); }
+  .cover-relationship { background: linear-gradient(135deg, #7b3fa0, #c06ba8); }
+  .cover-body { background: linear-gradient(135deg, #1a5276, #2aa8a8); }
+  .cover-wellness-time { background: linear-gradient(135deg, #0d5c4a, #4caf87); }
+  .cover-usa { background: linear-gradient(135deg, #1a3a8f, #3a7bd5); }
+  .cover-scrubs { background: linear-gradient(135deg, #2c3e50, #3498db); }
+  .cover-resilience { background: linear-gradient(135deg, #8e4a2e, #f4a460); }
+  .cover-crna { background: linear-gradient(135deg, #1b2631, #2874a6); }
+
+  .cover-icon { font-size: 4rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+  .cover-text-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 8px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    color: white; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-align: right;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: linear-gradient(160deg, #0d2137 0%, #0e3a4a 60%, #1a7f7f 100%); }
+  #testimonials .section-header h2 { color: white; }
+  #testimonials .section-label { color: var(--teal-light); }
+  #testimonials .section-header p { color: rgba(255,255,255,0.6); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    padding: 1.75rem;
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .testi-card.visible { opacity: 1; transform: translateY(0); }
+
+  .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.9rem; letter-spacing: 2px; }
+
+  .testi-quote {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.95rem; line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+  .testi-quote::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--teal-light); line-height: 0; vertical-align: -0.6rem; margin-right: 4px; }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: white;
+    flex-shrink: 0;
+  }
+  .av1 { background: linear-gradient(135deg, #2aa8a8, #4caf87); }
+  .av2 { background: linear-gradient(135deg, #7b3fa0, #c06ba8); }
+  .av3 { background: linear-gradient(135deg, #1a3a8f, #3a7bd5); }
+  .av4 { background: linear-gradient(135deg, #f4b942, #f06b4f); }
+  .av5 { background: linear-gradient(135deg, #0d5c4a, #4caf87); }
+  .av6 { background: linear-gradient(135deg, #8e4a2e, #f4a460); }
+
+  .testi-name { color: white; font-weight: 600; font-size: 0.9rem; }
+  .testi-book { color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 1px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--offwhite); }
+
+  .contact-inner {
+    max-width: 600px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner p { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+
+  .contact-email {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white; border: 1.5px solid rgba(26,127,127,0.2);
+    border-radius: 100px; padding: 14px 28px;
+    color: var(--teal); font-weight: 600; font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(26,127,127,0.1);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .contact-email:hover { box-shadow: 0 8px 30px rgba(26,127,127,0.2); transform: translateY(-2px); }
+
+  .social-follow {
+    display: flex; justify-content: center; gap: 1.25rem;
+    margin-top: 2.5rem; flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 24px; border-radius: 50px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .social-btn svg { width: 20px; height: 20px; }
+  .btn-insta {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white; box-shadow: 0 4px 18px rgba(220,39,67,0.35);
+  }
+  .btn-insta:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(220,39,67,0.45); }
+  .btn-fb {
+    background: #1877f2; color: white;
+    box-shadow: 0 4px 18px rgba(24,119,242,0.35);
+  }
+  .btn-fb:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(24,119,242,0.45); }
+
+  /* ── CONTACT FORM ── */
+  .contact-form-wrap {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 48px rgba(26,127,127,0.13);
+    border: 1px solid rgba(26,127,127,0.1);
+    padding: 2.5rem 2.5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--deep);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .form-subtitle { color: var(--muted); font-size: 0.87rem; margin-bottom: 1.75rem; }
+
+  .form-table { width: 100%; border-collapse: separate; border-spacing: 0 0.9rem; }
+
+  .form-table td { vertical-align: top; }
+  .form-table td:first-child { width: 36%; padding-right: 1rem; padding-top: 12px; }
+
+  .form-label {
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--text); letter-spacing: 0.01em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .form-label .licon { font-size: 1rem; }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid rgba(26,127,127,0.18);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--offwhite);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,127,127,0.12);
+    background: white;
+  }
+  .form-input::placeholder { color: #b0c4cc; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--teal); pointer-events: none; font-size: 0.85rem;
+  }
+
+  .form-divider {
+    height: 1px; background: rgba(26,127,127,0.08);
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal), var(--sage));
+    color: white; border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem; font-weight: 600; letter-spacing: 0.03em;
+    box-shadow: 0 6px 24px rgba(26,127,127,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(26,127,127,0.45); }
+
+  .form-success {
+    display: none;
+    background: linear-gradient(135deg, #e6f7f5, #f0faf5);
+    border: 1.5px solid rgba(26,127,127,0.25);
+    border-radius: 16px; padding: 1.5rem; text-align: center;
+    margin-top: 1rem;
+  }
+  .form-success.show { display: block; }
+  .form-success .check { font-size: 2.2rem; margin-bottom: 0.5rem; }
+  .form-success p { color: var(--teal); font-weight: 600; }
+  .form-success small { color: var(--muted); font-size: 0.83rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,0.65);
+    padding: 48px 5% 32px;
+  }
+
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-brand .nav-brand { max-width: 300px; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; }
+
+  .footer-links h4 { color: white; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal-light); }
+
+  .footer-social { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .footer-social a:hover { background: var(--teal); border-color: var(--teal); color: white; }
+  .footer-social svg { width: 17px; height: 17px; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.82rem; }
+  .footer-bottom a { color: var(--teal-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(32px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: rgba(13,33,55,0.98); padding: 1.5rem 5%; gap: 1.2rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-stats { display: none; }
+    .hero { padding-bottom: 60px; }
+    .footer-inner { flex-direction: column; }
+  }
+
+  /* Stagger delays */
+  .book-card:nth-child(1) { transition-delay: 0.05s; }
+  .book-card:nth-child(2) { transition-delay: 0.1s; }
+  .book-card:nth-child(3) { transition-delay: 0.15s; }
+  .book-card:nth-child(4) { transition-delay: 0.2s; }
+  .book-card:nth-child(5) { transition-delay: 0.25s; }
+  .book-card:nth-child(6) { transition-delay: 0.3s; }
+  .book-card:nth-child(7) { transition-delay: 0.35s; }
+  .book-card:nth-child(8) { transition-delay: 0.4s; }
+  .book-card:nth-child(9) { transition-delay: 0.45s; }
+  .book-card:nth-child(10) { transition-delay: 0.5s; }
+
+  .testi-card:nth-child(1) { transition-delay: 0.05s; }
+  .testi-card:nth-child(2) { transition-delay: 0.12s; }
+  .testi-card:nth-child(3) { transition-delay: 0.19s; }
+  .testi-card:nth-child(4) { transition-delay: 0.26s; }
+  .testi-card:nth-child(5) { transition-delay: 0.33s; }
+  .testi-card:nth-child(6) { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Daily Life &amp; Professional <span>Wellness eBooks</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#ebooks">eBooks</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Curated for Healthcare & Everyday Life</div>
+    <h1>Improve Your Life &amp; <em>Wellness,</em><br>One eBook at a Time</h1>
+    <p>Practical guides and tips for everyday productivity, health, and career growth — crafted especially for busy professionals and lifelong learners.</p>
+    <div class="hero-ctas">
+      <a href="#ebooks" class="btn-primary">Browse eBooks</a>
+      <a href="#testimonials" class="btn-ghost">Read Reviews</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">10+</div>
+      <div class="lbl">eBooks Available</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">$1.25</div>
+      <div class="lbl">Starts From</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">2 Free</div>
+      <div class="lbl">Stories Included</div>
+    </div>
+  </div>
+</section>
+
+<!-- EBOOKS -->
+<section id="ebooks">
+  <div class="section-header">
+    <span class="section-label">📚 Our Collection</span>
+    <h2>Handpicked eBooks for Your Growth</h2>
+    <p>From productivity hacks to healthcare wellness — every title is designed to make a real difference in your daily life.</p>
+  </div>
+  <div class="books-grid">
+
+    <!-- 1 -->
+    <div class="book-card">
+      <div class="book-cover cover-productivity">
+        <span class="cover-icon">⚡</span>
+        <div class="cover-text-overlay">Productivity</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-productivity">Productivity</span>
+        <div class="book-title">21 Productivity Ideas to Get More Done</div>
+        <div class="book-desc">Discover 21 actionable strategies to eliminate distractions, boost focus, and accomplish more in less time — every single day.</div>
+        <div class="book-footer">
+          <span class="book-price">$2.99</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="book-card">
+      <div class="book-cover cover-affirmation">
+        <span class="cover-icon">💚</span>
+        <div class="cover-text-overlay">Self-Love</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-wellness">Wellness</span>
+        <div class="book-title">Daily Self-Love &amp; Health Affirmation Cards</div>
+        <div class="book-desc">Pocket-size reminders for confidence, wellness, and inner peace. Powerful affirmations to start your day grounded and empowered.</div>
+        <div class="book-footer">
+          <span class="book-price">$1.50</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="book-card">
+      <div class="book-cover cover-morning">
+        <span class="cover-icon">🌅</span>
+        <div class="cover-text-overlay">Morning Routine</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-wellness">Wellness</span>
+        <div class="book-title">5 Benefits of Morning Rituals</div>
+        <div class="book-desc">Transform your mornings and transform your life. Explore five powerful morning practices backed by science and lived experience.</div>
+        <div class="book-footer">
+          <span class="book-price">$1.25</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="book-card">
+      <div class="book-cover cover-relationship">
+        <span class="cover-icon">🤝</span>
+        <div class="cover-text-overlay">Relationships</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-healthcare">Healthcare</span>
+        <div class="book-title">You Matter Too: Protecting Your Relationships</div>
+        <div class="book-desc">Navigate the challenges of a demanding healthcare career while keeping your personal relationships strong, loving, and resilient.</div>
+        <div class="book-footer">
+          <span class="book-price">$2.50</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="book-card">
+      <div class="book-cover cover-body">
+        <span class="cover-icon">🏃</span>
+        <div class="cover-text-overlay">Body &amp; Health</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-healthcare">Healthcare</span>
+        <div class="book-title">Body Composition &amp; Wellness Guide for Shift Workers</div>
+        <div class="book-desc">A comprehensive wellness blueprint tailored for healthcare shift workers — covering nutrition, sleep, fitness, and mental health.</div>
+        <div class="book-footer">
+          <span class="book-price">$2.99</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="book-card">
+      <div class="book-cover cover-wellness-time">
+        <span class="cover-icon">⏱️</span>
+        <div class="cover-text-overlay">Time Management</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-healthcare">Healthcare</span>
+        <div class="book-title">Wellness &amp; Time Management Guide — Healthcare Professionals</div>
+        <div class="book-desc">Master the art of time management without sacrificing your health. Practical frameworks built for the pace of healthcare work.</div>
+        <div class="book-footer">
+          <span class="book-price">$2.50</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="book-card">
+      <div class="book-cover cover-usa">
+        <span class="cover-icon">🇺🇸</span>
+        <div class="cover-text-overlay">Career Guide</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-healthcare">Healthcare</span>
+        <div class="book-title">Quick Guide to Enter USA Healthcare</div>
+        <div class="book-desc">Everything international healthcare professionals need to know to navigate licensing, opportunities, and building a career in the US.</div>
+        <div class="book-footer">
+          <span class="book-price">$1.99</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="book-card">
+      <div class="book-cover cover-scrubs">
+        <span class="cover-icon">👩‍⚕️</span>
+        <div class="cover-text-overlay">Short Story</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-free">Free Story</span>
+        <div class="book-title">Life Behind the Scrubs — 5 Min Story</div>
+        <div class="book-desc">A quick, heartfelt glimpse into the real life of a healthcare worker. Read it in five minutes; carry it with you always.</div>
+        <div class="book-footer">
+          <span class="book-price free">FREE</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy btn-free">Get It Free</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="book-card">
+      <div class="book-cover cover-resilience">
+        <span class="cover-icon">🌿</span>
+        <div class="cover-text-overlay">Short Story</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-free">Free Story</span>
+        <div class="book-title">Quick Story — The Resilience of the Healer</div>
+        <div class="book-desc">An inspiring short story about perseverance, compassion, and the quiet strength that lives inside every healer.</div>
+        <div class="book-footer">
+          <span class="book-price free">FREE</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy btn-free">Get It Free</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="book-card">
+      <div class="book-cover cover-crna">
+        <span class="cover-icon">🩺</span>
+        <div class="cover-text-overlay">Interview Prep</div>
+      </div>
+      <div class="book-body">
+        <span class="book-badge badge-healthcare">Healthcare</span>
+        <div class="book-title">CRNA Interview Prep Guide</div>
+        <div class="book-desc">Ace your CRNA program interview with confidence. Insider tips, common questions, and expert strategies to help you land your spot.</div>
+        <div class="book-footer">
+          <span class="book-price">$3.49</span>
+          <a href="https://gumroad.com/products" target="_blank" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header">
+    <span class="section-label">⭐ What Readers Say</span>
+    <h2>Stories of Real Transformation</h2>
+    <p>Hear from readers who have used these guides to reshape their habits, health, and careers.</p>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">This book completely transformed how I structure my workday. I went from feeling overwhelmed to genuinely productive. The 21 ideas are practical, not fluff.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">SJ</div>
+        <div>
+          <div class="testi-name">Sarah J.</div>
+          <div class="testi-book">21 Productivity Ideas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">Pocket-size affirmations that actually help me stay mindful through my busiest shifts. I read one every morning — it sets the whole tone for my day.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">AK</div>
+        <div>
+          <div class="testi-name">Alex K.</div>
+          <div class="testi-book">Daily Self-Love Affirmation Cards</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">A must-read for any healthcare professional trying to manage their time and wellness. I implemented the time-blocking techniques and genuinely reclaimed my evenings.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">MR</div>
+        <div>
+          <div class="testi-name">Dr. Maya R.</div>
+          <div class="testi-book">Wellness &amp; Time Management Guide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">I gift the affirmation cards guide to every new nurse I mentor. It's small but mighty — exactly what you need when the hospital floor gets overwhelming.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av4">LT</div>
+        <div>
+          <div class="testi-name">Lisa T., RN</div>
+          <div class="testi-book">Daily Self-Love Affirmation Cards</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">I was skeptical a $2.99 eBook could change anything. Three weeks later I've reclaimed two hours every day. The tips on batching tasks alone were worth it.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av5">DW</div>
+        <div>
+          <div class="testi-name">David W.</div>
+          <div class="testi-book">21 Productivity Ideas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">The time management guide spoke directly to my experience as a charge nurse. Practical, compassionate, and genuinely useful. I re-read it every few months.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av6">JP</div>
+        <div>
+          <div class="testi-name">James P., CCRN</div>
+          <div class="testi-book">Wellness &amp; Time Management Guide</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">✉️ Get in Touch</span>
+    <h2>We'd Love to Hear From You</h2>
+  </div>
+  <div class="contact-inner">
+    <p>Have questions about an eBook, want a bulk discount for your team, or just want to say hello? Fill in the form below and we'll get back to you within 24 hours.</p>
+
+    <!-- TOP FORM -->
+    <div class="contact-form-wrap">
+      <div class="form-title">✉️ Send Us a Message</div>
+      <div class="form-subtitle">We'd love to connect — tell us a little about yourself.</div>
+      <table class="form-table">
+        <tr>
+          <td><label class="form-label"><span class="licon">👤</span> Full Name</label></td>
+          <td><input class="form-input" type="text" placeholder="e.g. Sarah Johnson" id="nameTop"></td>
+        </tr>
+        <tr>
+          <td><label class="form-label"><span class="licon">📧</span> Email Address</label></td>
+          <td><input class="form-input" type="email" placeholder="e.g. sarah@email.com" id="emailTop"></td>
+        </tr>
+        <tr>
+          <td><label class="form-label"><span class="licon">💼</span> Profession</label></td>
+          <td>
+            <div class="select-wrap">
+              <select class="form-select" id="profTop">
+                <option value="" disabled selected>Select your profession…</option>
+                <option>Registered Nurse (RN)</option>
+                <option>Advanced Practice Nurse (APRN/NP)</option>
+                <option>Certified Registered Nurse Anesthetist (CRNA)</option>
+                <option>Physician / MD / DO</option>
+                <option>Physician Assistant (PA)</option>
+                <option>Medical Student / Resident</option>
+                <option>Allied Health Professional</option>
+                <option>Healthcare Administrator</option>
+                <option>Student (Non-Medical)</option>
+                <option>Entrepreneur / Business Professional</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="form-divider"></div>
+      <button class="btn-submit" onclick="submitForm('top')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Message
+      </button>
+      <div class="form-success" id="successTop">
+        <div class="check">🎉</div>
+        <p>Thank you! We'll be in touch soon.</p>
+        <small>Check your inbox at <strong id="emailDisplayTop"></strong></small>
+      </div>
+    </div>
+
+    <a href="mailto:help.primeguides@gmail.com" class="contact-email">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      help.primeguides@gmail.com
+    </a>
+
+    <div class="social-follow">
+      <a href="https://www.instagram.com/guidesprime?igsh=MXZ2emJudTVoNG5jMg==" target="_blank" class="social-btn btn-insta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Follow us on Instagram
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61588586764490" target="_blank" class="social-btn btn-fb">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Follow us on Facebook
+      </a>
+    </div>
+
+    <!-- BOTTOM FORM -->
+    <div class="contact-form-wrap" style="margin-top:2.5rem;margin-bottom:0;">
+      <div class="form-title">📬 Stay Connected</div>
+      <div class="form-subtitle">Join our community and be the first to know about new releases and free guides.</div>
+      <table class="form-table">
+        <tr>
+          <td><label class="form-label"><span class="licon">👤</span> Full Name</label></td>
+          <td><input class="form-input" type="text" placeholder="e.g. James Patterson" id="nameBot"></td>
+        </tr>
+        <tr>
+          <td><label class="form-label"><span class="licon">📧</span> Email Address</label></td>
+          <td><input class="form-input" type="email" placeholder="e.g. james@email.com" id="emailBot"></td>
+        </tr>
+        <tr>
+          <td><label class="form-label"><span class="licon">💼</span> Profession</label></td>
+          <td>
+            <div class="select-wrap">
+              <select class="form-select" id="profBot">
+                <option value="" disabled selected>Select your profession…</option>
+                <option>Registered Nurse (RN)</option>
+                <option>Advanced Practice Nurse (APRN/NP)</option>
+                <option>Certified Registered Nurse Anesthetist (CRNA)</option>
+                <option>Physician / MD / DO</option>
+                <option>Physician Assistant (PA)</option>
+                <option>Medical Student / Resident</option>
+                <option>Allied Health Professional</option>
+                <option>Healthcare Administrator</option>
+                <option>Student (Non-Medical)</option>
+                <option>Entrepreneur / Business Professional</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="form-divider"></div>
+      <button class="btn-submit" onclick="submitForm('bot')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Subscribe &amp; Stay Updated
+      </button>
+      <div class="form-success" id="successBot">
+        <div class="check">🎉</div>
+        <p>You're on the list! Welcome to the community.</p>
+        <small>Updates will be sent to <strong id="emailDisplayBot"></strong></small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-brand">Daily Life &amp; Professional <span>Wellness eBooks</span></div>
+      <p>Empowering healthcare professionals and everyday people to live healthier, more intentional lives — one page at a time.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#ebooks">eBooks</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="mailto:help.primeguides@gmail.com">help.primeguides@gmail.com</a></li>
+        <li><a href="https://gumroad.com/products" target="_blank">All eBooks</a></li>
+        <li><a href="https://gumroad.com/products" target="_blank">Free Downloads</a></li>
+        <li><a href="https://gumroad.com/products" target="_blank">Gumroad Store</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:white;font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem;">Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/guidesprime?igsh=MXZ2emJudTVoNG5jMg==" target="_blank" title="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61588586764490" target="_blank" title="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Daily Life &amp; Professional Wellness eBooks. All rights reserved.</p>
+    <p>Built with ❤️ for healthcare professionals &amp; lifelong learners</p>
+  </div>
+</footer>
+
+<script>
+  // Form submission
+  function submitForm(which) {
+    const suffix = which === 'top' ? 'Top' : 'Bot';
+    const name = document.getElementById('name' + suffix).value.trim();
+    const email = document.getElementById('email' + suffix).value.trim();
+    const prof = document.getElementById('prof' + suffix).value;
+    if (!name || !email || !prof) {
+      alert('Please fill in all three fields before submitting.');
+      return;
+    }
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) { alert('Please enter a valid email address.'); return; }
+    document.getElementById('emailDisplay' + suffix).textContent = email;
+    document.getElementById('success' + suffix).classList.add('show');
+    document.getElementById('name' + suffix).value = '';
+    document.getElementById('email' + suffix).value = '';
+    document.getElementById('prof' + suffix).selectedIndex = 0;
+  }
+
+  // Hamburger
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.book-card, .testi-card').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'white' : '';
+    });
+  });
+</script>
+</body>
+</html>
